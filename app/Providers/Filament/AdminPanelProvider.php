@@ -333,6 +333,7 @@ class AdminPanelProvider extends PanelProvider
                     new MyCustomVersionProvider,
                 ]),
             SpatieTranslatablePlugin::make()
+                ->showIcon()
                 ->defaultLocales(['en', 'pt', 'ko']),
             DeliaPlugin::make(),
             BoringAvatarPlugin::make()
