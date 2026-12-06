@@ -348,9 +348,7 @@ class AdminPanelProvider extends PanelProvider
                 ->baseDomain('demo.larazeus.com')
                 ->prefix('not-so-short/'),
 
-            FilamentFullCalendarPlugin::make()
-                ->selectable()
-                ->editable(),
+            FilamentFullCalendarPlugin::make(),
 
             BoltPlugin::make()
                 ->hideNavigationBadges()
