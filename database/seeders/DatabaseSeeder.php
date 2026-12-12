@@ -44,6 +44,7 @@ class DatabaseSeeder extends Seeder
             BoltSectionsSeeder::class,
             OperationsTableSeeder::class,
             AthenaSeeder::class,
+            UiTextManagerSeeder::class,
         ]);
 
         Artisan::call('bolt:activate-fields');

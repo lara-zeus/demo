@@ -63,6 +63,7 @@ use LaraZeus\Thunder\Extensions\Thunder;
 use LaraZeus\Thunder\Filament\Resources\OfficeResource;
 use LaraZeus\Thunder\Filament\Resources\TicketResource;
 use LaraZeus\Thunder\ThunderPlugin;
+use LaraZeus\UiTextManager\UiTextManagerPlugin;
 use LaraZeus\Wind\WindPlugin;
 use Saade\FilamentFullCalendar\FilamentFullCalendarPlugin;
 use Swis\Filament\Backgrounds\FilamentBackgroundsPlugin;
@@ -299,6 +300,8 @@ class AdminPanelProvider extends PanelProvider
     public function getPlugins(): array
     {
         return [
+            UiTextManagerPlugin::make()
+                ->navigationGroupLabel('Interface texts'),
             AuthUIEnhancerPlugin::make()
                 ->showEmptyPanelOnMobile(false)
                 ->formPanelPosition('left')

@@ -18,6 +18,11 @@ use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 use LaraZeus\Mark\Facades\Mark;
+use LaraZeus\UiTextManager\Models\Language;
+use LaraZeus\UiTextManager\Models\LanguageLine;
+use LaraZeus\UiTextManager\Models\TextVersion;
+use App\Policies\UiTextManagerDemoPolicy;
+use Illuminate\Support\Facades\Gate;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -36,6 +41,12 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Mark::markerModel(User::class);
+
+        // the demo is public and resets daily: every panel user may use every ui-text-manager ability
+        foreach ([LanguageLine::class, Language::class, TextVersion::class] as $model) {
+            Gate::policy($model, UiTextManagerDemoPolicy::class);
+        }
+
         Model::automaticallyEagerLoadRelationships();
 
         if ($this->app->environment('production')) {
