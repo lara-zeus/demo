@@ -124,23 +124,7 @@
         },
         {
             "type": "github",
-            "url": "git@github.com:lara-zeus/hades.git"
-        },
-        {
-            "type": "github",
             "url": "git@github.com:lara-zeus/hera.git"
-        },
-        {
-            "type": "github",
-            "url": "git@github.com:lara-zeus/translatable.git"
-        },
-        {
-            "type": "github",
-            "url": "git@github.com:lara-zeus/tiles.git"
-        },
-        {
-            "type": "github",
-            "url": "git@github.com:lara-zeus/hermes.git"
         },
         {
             "type": "github",
