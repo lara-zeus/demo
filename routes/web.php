@@ -1,11 +1,15 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Livewire\Land;
+use App\Livewire\Land2;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
 
 Route::view('/', 'welcome');
+Route::get('/land', Land::class)->name('land');
+Route::get('/land2', Land2::class)->name('land2');
 Route::redirect('/login', '/admin/login')->name('login');
 
 Route::post('/forms', function () {
