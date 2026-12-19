@@ -12,8 +12,6 @@ class Statistics extends Page
 {
     protected static string | BackedEnum | null $navigationIcon = 'heroicon-o-document-text';
 
-    protected string $view = 'filament.pages.statistics';
-
     protected function getFooterWidgets(): array
     {
         return [
