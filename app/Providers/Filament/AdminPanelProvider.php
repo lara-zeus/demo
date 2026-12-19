@@ -153,7 +153,6 @@ class AdminPanelProvider extends PanelProvider
                 AccountWidget::class,
                 FilamentInfoWidget::class,
                 VersionsWidget::class,
-                Feedback::class,
             ])
             ->middleware([
                 EncryptCookies::class,
@@ -287,11 +286,6 @@ class AdminPanelProvider extends PanelProvider
             ->renderHook(
                 'panels::user-menu.profile.after',
                 fn (): View => view('filament.hooks.lang-switcher'),
-            )
-            // header
-            ->renderHook(
-                PanelsRenderHook::HEAD_END,
-                fn (): View => view('filament.hooks.header'),
             )
             // footer
             ->renderHook(
