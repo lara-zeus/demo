@@ -9,6 +9,8 @@ class Emoji extends MorphPivot
 {
     use Mark;
 
+    protected $table = 'emoji';
+
     protected $casts = [
         'metadata' => 'array',
     ];
