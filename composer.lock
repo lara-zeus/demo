@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "f33be3881485921ae1a1386be2246732",
+    "content-hash": "1939d638b47d4e8c3fed1671e482e508",
     "packages": [
         {
             "name": "anourvalar/eloquent-serialize",
@@ -5991,16 +5991,16 @@
         },
         {
             "name": "lara-zeus/mark",
-            "version": "3.1.3",
+            "version": "4.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/lara-zeus/mark.git",
-                "reference": "1fca6f0d309dd9126625e705219e5e3d7dd4b5b3"
+                "reference": "6c0049fa460ed5c9196e31ee8496ccb60e556eaa"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/lara-zeus/mark/zipball/1fca6f0d309dd9126625e705219e5e3d7dd4b5b3",
-                "reference": "1fca6f0d309dd9126625e705219e5e3d7dd4b5b3",
+                "url": "https://api.github.com/repos/lara-zeus/mark/zipball/6c0049fa460ed5c9196e31ee8496ccb60e556eaa",
+                "reference": "6c0049fa460ed5c9196e31ee8496ccb60e556eaa",
                 "shasum": ""
             },
             "require": {
@@ -6066,8 +6066,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-09T01:00:53+00:00",
-            "published-time": "2026-12-09T01:04:32+00:00"
+            "time": "2026-12-22T21:19:20+00:00",
+            "published-time": "2026-12-22T21:20:36+00:00"
         },
         {
             "name": "lara-zeus/matrix-choice",
