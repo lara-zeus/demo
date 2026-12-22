@@ -53,7 +53,7 @@
         "lara-zeus/tiles": "^3.0",
         "lara-zeus/torch-filament": "^3.0",
         "lara-zeus/wind": "^5.0",
-        "laravel/framework": "^12.0",
+        "laravel/framework": "^13.0",
         "laravel/prompts": "^0.3",
         "laravel/sanctum": "^4.0",
         "livewire/livewire": "^4.0",
@@ -69,7 +69,7 @@
         "larastan/larastan": "^3.0",
         "laravel/boost": "^2.4",
         "laravel/pint": "^1.13",
-        "laravel/tinker": "^2.9",
+        "laravel/tinker": "^3.0",
         "roave/security-advisories": "dev-latest"
     },
     "autoload": {
