@@ -8,6 +8,8 @@
             </button>
         </form>
 
+        <x-submitted-data :data="$submittedData" />
+
         <x-filament-actions::modals />
     </div>
 </x-filament::page>

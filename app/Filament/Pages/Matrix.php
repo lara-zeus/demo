@@ -29,6 +29,8 @@ class Matrix extends Page
 
     public ?array $data = [];
 
+    public ?array $submittedData = null;
+
     public function mount(): void
     {
         $this->form->fill();
@@ -114,6 +116,6 @@ class Matrix extends Page
 
     public function create(): void
     {
-        dd($this->form->getState());
+        $this->submittedData = $this->form->getState();
     }
 }

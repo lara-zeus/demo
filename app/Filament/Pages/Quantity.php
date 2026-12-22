@@ -24,6 +24,8 @@ class Quantity extends Page
 
     public ?array $data = [];
 
+    public ?array $submittedData = null;
+
     protected static ?string $navigationLabel = 'Quantity';
 
     protected static ?string $title = 'Quantity Input Number';
@@ -112,6 +114,6 @@ class Quantity extends Page
 
     public function create(): void
     {
-        dd($this->form->getState());
+        $this->submittedData = $this->form->getState();
     }
 }

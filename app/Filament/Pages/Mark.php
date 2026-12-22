@@ -23,6 +23,8 @@ class Mark extends Page
 
     public ?array $data = [];
 
+    public ?array $submittedData = null;
+
     protected static ?string $navigationLabel = 'Mark';
 
     protected static ?string $title = 'Mark';
@@ -96,7 +98,7 @@ class Mark extends Page
 
     public function create(): void
     {
-        dd($this->form->getState());
+        $this->submittedData = $this->form->getState();
     }
 
     protected function getHeaderActions(): array

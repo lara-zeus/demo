@@ -11,6 +11,8 @@
         </div>
     </form>
 
+    <x-submitted-data :data="$submittedData" />
+
     <h2 class="text-xl">Likes From Sky Posts</h2>
     <p>
         Browse the

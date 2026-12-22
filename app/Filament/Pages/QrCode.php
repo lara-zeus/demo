@@ -8,7 +8,6 @@ use BackedEnum;
 use Filament\Pages\Page;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
-use LaraZeus\MatrixChoice\Components\Matrix as MatrixAlias;
 use LaraZeus\Qr\Components\Qr;
 
 class QrCode extends Page
@@ -22,6 +21,8 @@ class QrCode extends Page
     protected static ?int $navigationSort = 2;
 
     public ?array $data = [];
+
+    public ?array $submittedData = null;
 
     protected static ?string $navigationLabel = 'QR maker';
 
@@ -68,6 +69,6 @@ class QrCode extends Page
 
     public function create(): void
     {
-        dd($this->form->getState());
+        $this->submittedData = $this->form->getState();
     }
 }

@@ -33,10 +33,14 @@ class Embed extends Page
                     ->columnSpanFull()
                     ->view('filament.pages.bolt'),
             ])
-            ->action(fn () => dd('ya we heard that issue a million time'));
+            ->action(function (): void {
+                $this->submittedData = ['message' => 'ya we heard that issue a million time'];
+            });
     }
 
     public ?array $data = [];
+
+    public ?array $submittedData = null;
 
     public function getTitle(): string
     {
