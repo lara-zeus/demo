@@ -1,15 +1,28 @@
 <?php
 
-use App\Models\Post;
+use App\Models\Post as AppPost;
 use LaraZeus\Sky\Classes\BoltParser;
 use LaraZeus\Sky\Editors\RichEditor;
 use LaraZeus\Sky\Enums\PostStatus;
+use LaraZeus\Sky\Filament\Resources\FaqResource;
+use LaraZeus\Sky\Filament\Resources\LibraryResource;
+use LaraZeus\Sky\Filament\Resources\NavigationResource;
+use LaraZeus\Sky\Filament\Resources\PageResource;
+use LaraZeus\Sky\Filament\Resources\PostResource;
+use LaraZeus\Sky\Filament\Resources\TagResource;
 use LaraZeus\Sky\Models\Faq;
 use LaraZeus\Sky\Models\Library;
 use LaraZeus\Sky\Models\Navigation;
 use LaraZeus\Sky\Models\Tag;
 
 return [
+    'domain' => null,
+
+    /**
+     * disable all sky frontend routes.
+     */
+    'headless' => false,
+
     /**
      * set the default path for the blog homepage.
      */
@@ -34,15 +47,27 @@ return [
     /**
      * you can overwrite any model and use your own
      * you can also configure the model per panel in your panel provider using:
-     * ->skyModels([ ... ])
+     * ->models([ ... ])
      */
     'models' => [
         'Faq' => Faq::class,
-        'Post' => Post::class,
-        'PostStatus' => PostStatus::class,
+        'Post' => AppPost::class,
         'Tag' => Tag::class,
         'Library' => Library::class,
         'Navigation' => Navigation::class,
+    ],
+
+    'enums' => [
+        'PostStatus' => PostStatus::class,
+    ],
+
+    'resources' => [
+        'Post' => PostResource::class,
+        'Page' => PageResource::class,
+        'Library' => LibraryResource::class,
+        'Faq' => FaqResource::class,
+        'Tag' => TagResource::class,
+        'Navigation' => NavigationResource::class,
     ],
 
     'parsers' => [

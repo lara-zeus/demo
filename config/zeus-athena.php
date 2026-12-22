@@ -1,11 +1,11 @@
 <?php
 
+use LaraZeus\Athena\Enums\RequestStatus;
 use LaraZeus\Athena\Models\Request;
 use LaraZeus\Athena\Models\RequestPeriods;
-use LaraZeus\Athena\Models\RequestStatus;
 use LaraZeus\Athena\Models\Service;
 use LaraZeus\Athena\Models\TimeLock;
-use LaraZeus\Athena\Support\TicketNo;
+use LaraZeus\Athena\Support\AppointmentNo;
 
 return [
     /**
@@ -39,12 +39,16 @@ return [
         'Request' => Request::class,
         'Service' => Service::class,
         'TimeLock' => TimeLock::class,
-        'RequestStatus' => RequestStatus::class,
         'User' => config('auth.providers.users.model'),
+    ],
+
+    'enums' => [
+        'RequestStatus' => RequestStatus::class,
     ],
 
     /*
      * generate ticket no using:
+     * todo
      */
-    'appointment-no' => TicketNo::class,
+    'appointment-no' => AppointmentNo::class,
 ];

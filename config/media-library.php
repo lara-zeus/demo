@@ -1,7 +1,5 @@
 <?php
 
-use App\DefaultPathGenerator;
-use App\Models\Media;
 use Spatie\ImageOptimizer\Optimizers\Avifenc;
 use Spatie\ImageOptimizer\Optimizers\Cwebp;
 use Spatie\ImageOptimizer\Optimizers\Gifsicle;
@@ -17,6 +15,8 @@ use Spatie\MediaLibrary\Conversions\ImageGenerators\Video;
 use Spatie\MediaLibrary\Conversions\ImageGenerators\Webp;
 use Spatie\MediaLibrary\Conversions\Jobs\PerformConversionsJob;
 use Spatie\MediaLibrary\Downloaders\DefaultDownloader;
+use Spatie\MediaLibrary\MediaCollections\FileAdder;
+use Spatie\MediaLibrary\MediaCollections\Models\Media;
 use Spatie\MediaLibrary\MediaCollections\Models\Observers\MediaObserver;
 use Spatie\MediaLibrary\ResponsiveImages\Jobs\GenerateResponsiveImagesJob;
 use Spatie\MediaLibrary\ResponsiveImages\TinyPlaceholderGenerator\Blurred;
@@ -35,10 +35,42 @@ return [
     'disk_name' => env('MEDIA_DISK', 'public'),
 
     /*
+     * The disk on which to store conversions (thumbnails, etc.) and responsive images
+     * when no disk is specified on the media collection or via `storingConversionsOnDisk()`.
+     * Leave this null to store conversions on the same disk as the original media.
+     *
+     * Useful when originals live on a remote disk like S3, but thumbnails should stay
+     * on a local disk for faster access and lower egress.
+     */
+    'conversions_disk_name' => env('MEDIA_CONVERSIONS_DISK', null),
+
+    /*
      * The maximum file size of an item in bytes.
      * Adding a larger file will result in an exception.
      */
-    'max_file_size' => 1024 * 1024 * 1, // 1MB
+    'max_file_size' => 1024 * 1024, // 1MB
+
+    /*
+     * Uploads whose file name contains any of these extensions will be rejected.
+     * The check looks at every extension in the file name, so a file named
+     * `malicious.php.jpg` is blocked as well. Matching is case-insensitive
+     * and a leading dot is optional.
+     *
+     * The default list lives on the `FileAdder` class so the shipped config
+     * and the in-code fallback (used when the config is cached without the
+     * key) cannot drift. Override here to extend or shrink it.
+     */
+    'disallowed_extensions' => FileAdder::$defaultDisallowedExtensions,
+
+    /*
+     * When this is set to an array of extensions, only uploads whose final
+     * extension is in the list will be accepted. Matching is case-insensitive
+     * and a leading dot is optional. The `disallowed_extensions` list above
+     * is still enforced, so an interior dangerous segment (such as the `php`
+     * in `shell.php.jpg`) is rejected even if the final extension is allowed.
+     * Leave `null` to disable allowlisting.
+     */
+    'allowed_extensions' => null,
 
     /*
      * This queue connection will be used to generate derived and responsive images.
@@ -58,14 +90,14 @@ return [
     'queue_conversions_by_default' => env('QUEUE_CONVERSIONS_BY_DEFAULT', true),
 
     /*
-     * Should database transactions be run after database commits?
+     * Should queued conversions be dispatched after database transactions have committed?
      */
     'queue_conversions_after_database_commit' => env('QUEUE_CONVERSIONS_AFTER_DB_COMMIT', true),
 
     /*
      * The fully qualified class name of the media model.
      */
-    'media_model' => Media::class,
+    'media_model' => App\Models\Media::class,
 
     /*
      * The fully qualified class name of the media observer.
@@ -95,7 +127,7 @@ return [
     'enable_temporary_uploads_session_affinity' => true,
 
     /*
-     * When enabled, Media Library pro will generate thumbnails for uploaded file.
+     * When enabled, Media Library Pro will generate thumbnails for uploaded files.
      */
     'generate_thumbnails_for_temporary_uploads' => true,
 
@@ -107,7 +139,7 @@ return [
     /*
      * The class that contains the strategy for determining a media file's path.
      */
-    'path_generator' => DefaultPathGenerator::class,
+    'path_generator' => App\DefaultPathGenerator::class,
 
     /*
      * The class that contains the strategy for determining how to remove files.
@@ -182,7 +214,7 @@ return [
             '--minalpha 0', // min quantizer for alpha (0-63).
             '--maxalpha 63', // max quantizer for alpha (0-63).
             '-a end-usage=q', // rate control mode set to Constant Quality mode.
-            '-a tune=ssim', // SSIM as tune the encoder for distortion metric.
+            '-a tune=ssim', // tune the encoder for SSIM distortion metric.
         ],
     ],
 
@@ -206,7 +238,7 @@ return [
 
     /*
      * The engine that should perform the image conversions.
-     * Should be either `gd` or `imagick`.
+     * Should be either `gd`, `imagick` or `vips`.
      */
     'image_driver' => env('IMAGE_DRIVER', 'gd'),
 
@@ -219,6 +251,18 @@ return [
     'ffprobe_path' => env('FFPROBE_PATH', '/usr/bin/ffprobe'),
 
     /*
+     * The timeout (in seconds) that will be used when generating video
+     * thumbnails via FFMPEG.
+     */
+    'ffmpeg_timeout' => env('FFMPEG_TIMEOUT', 900),
+
+    /*
+     * The number of threads that FFMPEG should use. 0 means that FFMPEG
+     * may decide itself.
+     */
+    'ffmpeg_threads' => env('FFMPEG_THREADS', 0),
+
+    /*
      * Here you can override the class names of the jobs used by this package. Make sure
      * your custom jobs extend the ones provided by the package.
      */
@@ -229,17 +273,24 @@ return [
 
     /*
      * When using the addMediaFromUrl method you may want to replace the default downloader.
-     * This is particularly useful when the url of the image is behind a firewall and
-     * need to add additional flags, possibly using curl.
+     * This is particularly useful when the URL of the image is behind a firewall and
+     * you need to add additional flags, possibly using curl.
      */
     'media_downloader' => DefaultDownloader::class,
 
     /*
-     * When using the addMediaFromUrl method the SSL is verified by default.
-     * This is option disables SSL verification when downloading remote media.
+     * When using the addMediaFromUrl method, SSL is verified by default.
+     * This option disables SSL verification when downloading remote media.
      * Please note that this is a security risk and should only be false in a local environment.
      */
     'media_downloader_ssl' => env('MEDIA_DOWNLOADER_SSL', true),
+
+    /*
+     * The default lifetime in minutes for temporary URLs.
+     * This is used when you call `getTemporaryUrl`, `getFirstTemporaryUrl`, or `getLastTemporaryUrl`
+     * without an explicit expiration time.
+     */
+    'temporary_url_default_lifetime' => env('MEDIA_TEMPORARY_URL_DEFAULT_LIFETIME', 5),
 
     'remote' => [
         /*
@@ -261,7 +312,7 @@ return [
          * images. By default we optimize for filesize and create variations that each are 30%
          * smaller than the previous one. More info in the documentation.
          *
-         * https://docs.spatie.be/laravel-medialibrary/v9/advanced-usage/generating-responsive-images
+         * https://spatie.be/docs/laravel-medialibrary/v11/responsive-images/using-your-own-width-calculator
          */
         'width_calculator' => FileSizeOptimizedWidthCalculator::class,
 
@@ -287,18 +338,18 @@ return [
     'enable_vapor_uploads' => env('ENABLE_MEDIA_LIBRARY_VAPOR_UPLOADS', false),
 
     /*
-     * When converting Media instances to response the media library will add
+     * When rendering Media instances to HTML, the media library will add
      * a `loading` attribute to the `img` tag. Here you can set the default
      * value of that attribute.
      *
-     * Possible values: 'lazy', 'eager', 'auto' or null if you don't want to set any loading instruction.
+     * Possible values: 'lazy', 'eager' or null if you don't want to set any loading instruction.
      *
      * More info: https://css-tricks.com/native-lazy-loading/
      */
     'default_loading_attribute_value' => null,
 
     /*
-     * You can specify a prefix for that is used for storing all media.
+     * You can specify a prefix that is used for storing all media.
      * If you set this to `/my-subdir`, all your media will be stored in a `/my-subdir` directory.
      */
     'prefix' => env('MEDIA_PREFIX', ''),

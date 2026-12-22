@@ -1,5 +1,6 @@
 <?php
 
+use LaraZeus\Bolt\Enums\FileUploadType;
 use LaraZeus\Bolt\Enums\FormsStatus;
 use LaraZeus\Bolt\Mail\FormSubmission;
 use LaraZeus\Bolt\Models\Category;
@@ -17,7 +18,7 @@ return [
     'domain' => null,
 
     /**
-     * set the default path for the blog homepage.
+     * set the default path for the forms homepage.
      */
     'prefix' => 'bolt',
 
@@ -33,9 +34,18 @@ return [
     'middleware' => ['web'],
 
     /**
+     * by default Bolt uses all of its own fields, plus bolt-pro when installed,
+     * and your own fields from 'collectors' below.
+     * to use only some, list them here. anything not listed is dropped, pro and your own included.
+     * $sort sets the order, the first field is the default.
+     * flush 'bolt.fields' after any change.
+     */
+    'coreFields' => null,
+
+    /**
      * you can overwrite any model and use your own
      * you can also configure the model per panel in your panel provider using:
-     * ->skyModels([ ... ])
+     * ->models([ ... ])
      */
     'models' => [
         'Category' => Category::class,
@@ -43,19 +53,60 @@ return [
         'Field' => Field::class,
         'FieldResponse' => FieldResponse::class,
         'Form' => Form::class,
-        'FormsStatus' => FormsStatus::class,
         'Response' => Response::class,
         'Section' => Section::class,
+        'User' => config('auth.providers.users.model'),
+    ],
+
+    'enums' => [
+        'FormsStatus' => FormsStatus::class,
+    ],
+
+    'collectors' => [
+        'fields' => [
+            'path' => 'app/Zeus/Fields',
+            'namespace' => '\\App\\Zeus\\Fields\\',
+        ],
+
+        'dataSources' => [
+            'path' => 'app/Zeus/DataSources',
+            'namespace' => 'App\\Zeus\\DataSources\\',
+        ],
     ],
 
     'defaultMailable' => FormSubmission::class,
 
-    'uploadDisk' => 'public',
+    /*
+     * uploads on a `public` disk are readable by anyone holding the URL.
+     * point this at a private S3 disk if your forms collect anything sensitive.
+     */
+    'uploadDisk' => env('BOLT_FILESYSTEM_DISK', 'public'),
 
-    'uploadDirectory' => 'forms',
+    'uploadDirectory' => env('BOLT_FILESYSTEM_DIRECTORY', 'forms'),
+
+    'uploadVisibility' => env('BOLT_FILESYSTEM_VISIBILITY', 'public'),
 
     /*
-     * if you have installed Bolt Preset, you can enable it here
+     * the extensions the `file upload` field accepts, grouped by the file types admins pick from.
+     * anything else is rejected server side. empty a group to hide it from the field editor.
+     * adding to these lists is a security decision: executables (`php`, `cgi`, `sh`, `exe`)
+     * risk code execution, and markup (`svg`, `html`, `js`) risks stored xss.
+     */
+    'uploadFileTypes' => [
+        FileUploadType::Image->value => ['jpg', 'jpeg', 'png', 'gif', 'webp'],
+        FileUploadType::Video->value => ['mp4', 'webm', 'mov'],
+        FileUploadType::Audio->value => ['mp3', 'wav', 'ogg', 'm4a'],
+        FileUploadType::Document->value => ['pdf', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'txt', 'csv', 'zip'],
+    ],
+
+    /*
+     * the maximum size, in kilobytes, for every `file upload` field that does not set
+     * its own. leave null to let livewire's own upload limit govern instead.
+     */
+    'uploadMaxSize' => null,
+
+    /*
+     * if you have installed Bolt Pro, you can enable the presets here
      */
     'show_presets' => true,
 
@@ -66,7 +117,25 @@ return [
      * */
     'show_core_presets' => true,
 
+    /**
+     * the preview for the presets is using sushi:
+     * you can enable/disable the cache here
+     * */
+    'should_cache_preset' => env('BOLT_CACHE_PRESET', true),
+
+    /*
+     * if you have installed Bolt Pro, you can enable the form design option here
+     */
     'allow_design' => true,
 
-    'should_cache_preset' => true,
+    /**
+     * since `collections` or 'data sources' have many types, we cannot lazy load them
+     * but we cache them for a while to get better performance
+     * the key is: dataSource_*_response_md5
+     *
+     * here you can set the duration of the cache
+     */
+    'cache' => [
+        'collection_values' => 30, // on seconds
+    ],
 ];

@@ -1,13 +1,5 @@
 <?php
 
-/*todo
- * render hook to show the dropdown list
- * render hook to show the bookmark toggle
- * a blade component
- * an action
- * multi tenant
- */
-
 use Filament\Tables\View\TablesRenderHook;
 use Filament\View\PanelsRenderHook;
 use LaraZeus\Delia\Models\Bookmark;
@@ -24,6 +16,7 @@ return [
     'dropdown' => [
         'title' => 'Bookmarks',
         'icon' => 'heroicon-m-bookmark-square',
+        'empty_icon' => 'heroicon-m-bookmark-slash',
     ],
 
     /**
@@ -33,8 +26,8 @@ return [
 
     /**
      * you can overwrite any model and use your own
-     * you can also configure the model per panel in your panel provider using:
-     * ->skyModels([ ... ])
+     * you can also configure the model per panel in your panel provider
+     * using: ->models([ ... ])
      */
     'models' => [
         'User' => config('auth.providers.users.model'),

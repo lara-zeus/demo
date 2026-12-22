@@ -1,11 +1,14 @@
 <?php
 
 use App\Models\FilamentUser;
+use App\Models\User;
 use LaraZeus\Thunder\Enums\Abilities;
 use LaraZeus\Thunder\Enums\TicketsStatus;
+use LaraZeus\Thunder\Filament\Resources\OfficeResource\Widgets\OfficeTicketsChart;
 use LaraZeus\Thunder\Models\Office;
 use LaraZeus\Thunder\Models\Operations;
 use LaraZeus\Thunder\Models\Ticket;
+use LaraZeus\Thunder\Support\TicketNo;
 
 return [
     /**
@@ -35,19 +38,27 @@ return [
      * ->skyModels([ ... ])
      */
     'models' => [
+        'User' => User::class,
+        'Staff' => FilamentUser::class,
         'Office' => Office::class,
         'Operations' => Operations::class,
         'Ticket' => Ticket::class,
+    ],
+
+    'enums' => [
         'TicketsStatus' => TicketsStatus::class,
         'Abilities' => Abilities::class,
-        'User' => config('auth.providers.users.model'),
-        'Staff' => FilamentUser::class,
     ],
 
     'default-status' => 'OPEN',
 
-    'chat_polling' => [
-        'enabled' => false,
-        'time' => '15s', // or '15000ms' or 'keep-alive'
-    ],
+    /*
+     * generate ticket no using:
+     */
+    'ticket-no' => TicketNo::class,
+
+    /*
+     * the mini chart is to show the numbers of open and closes tickets, you can overwrite the widget with your class
+     */
+    'office-mini-chart' => OfficeTicketsChart::class,
 ];
