@@ -18,7 +18,8 @@ class UiTextManagerSeeder extends Seeder
             );
         }
 
-        // reads lang/{en,ar}/Frontend/Settings.php and Backend/Users.php
+        // imports every file under lang/ (all locale folders, including the framework files); only the
+        // ACTIVE languages en and ar are shown in the panel and published in versions
         Artisan::call('zeus-ui-text-manager:synchronize');
 
         if (! TextVersion::query()->exists()) {

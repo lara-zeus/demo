@@ -3,13 +3,17 @@
 namespace App\Policies;
 
 /**
- * Demo only: the app is public and reset every day, so every ui-text-manager ability is open.
+ * Demo only: the app is public and reset every day, so viewing, editing and exporting are open.
+ * Anything that sends texts out, writes in bulk or destroys data is denied for everyone: AI
+ * translation, import, synchronize, delete and version activation (and version delete).
  */
 class UiTextManagerDemoPolicy
 {
+    private const DENIED = ['translateWithAi', 'import', 'synchronize', 'delete', 'deleteAny', 'activate'];
+
     public function __call(string $name, array $arguments): bool
     {
-        return true;
+        return ! in_array($name, self::DENIED, true);
     }
 
     public function viewAny(mixed $user = null): bool
@@ -34,11 +38,11 @@ class UiTextManagerDemoPolicy
 
     public function delete(mixed $user = null, mixed $model = null): bool
     {
-        return true;
+        return false;
     }
 
     public function deleteAny(mixed $user = null): bool
     {
-        return true;
+        return false;
     }
 }
