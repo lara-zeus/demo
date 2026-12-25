@@ -8,7 +8,7 @@ use LaraZeus\JobProgress\Concerns\ReportsProgress;
 use LaraZeus\JobProgress\Exceptions\TaskFailure;
 
 /**
- * Fails each time, to show the message that a user can read and the retry.
+ * Fails on the first run, to show the message that a user can read. A retry passes.
  */
 class FailingDemoJob implements ShouldQueue
 {
@@ -21,6 +21,10 @@ class FailingDemoJob implements ShouldQueue
     {
         $this->progress(30, 'Reading the report');
 
-        throw TaskFailure::withUserMessage('The report has no data for this month. You can retry.');
+        if ($this->taskAttempt === 1) {
+            throw TaskFailure::withUserMessage('The report has no data for this month. You can retry.');
+        }
+
+        $this->resultMessage('The report is ready.');
     }
 }
