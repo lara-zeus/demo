@@ -8,7 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        $table = (string) config('zeus-ui-text-manager.tables.languages', 'zeus_languages');
+        $table = (string) config('zeus-iris.tables.languages', 'zeus_languages');
 
         // Only the configured table is created. A pre-existing `languages` table is never touched.
         if (Schema::hasTable($table)) {
@@ -28,6 +28,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists((string) config('zeus-ui-text-manager.tables.languages', 'zeus_languages'));
+        Schema::dropIfExists((string) config('zeus-iris.tables.languages', 'zeus_languages'));
     }
 };

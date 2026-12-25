@@ -4,10 +4,10 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Artisan;
-use LaraZeus\UiTextManager\Models\Language;
-use LaraZeus\UiTextManager\Models\TextVersion;
+use LaraZeus\Iris\Models\Language;
+use LaraZeus\Iris\Models\TextVersion;
 
-class UiTextManagerSeeder extends Seeder
+class IrisSeeder extends Seeder
 {
     public function run(): void
     {
@@ -20,10 +20,10 @@ class UiTextManagerSeeder extends Seeder
 
         // imports every file under lang/ (all locale folders, including the framework files); only the
         // ACTIVE languages en and ar are shown in the panel and published in versions
-        Artisan::call('zeus-ui-text-manager:synchronize');
+        Artisan::call('zeus-iris:synchronize');
 
         if (! TextVersion::query()->exists()) {
-            Artisan::call('zeus-ui-text-manager:synchronize', ['--generate-version' => true]);
+            Artisan::call('zeus-iris:synchronize', ['--generate-version' => true]);
         }
     }
 }

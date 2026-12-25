@@ -8,7 +8,6 @@ use App\Filament\Pages\DashboardPage;
 use App\Filament\Pages\Tiles;
 use App\Filament\Resources\CarResource;
 use App\Filament\Resources\UserResource;
-use App\Filament\Widgets\Feedback;
 use App\Models\Post;
 use App\Zeus\CustomSchema\Field;
 use App\Zeus\CustomSchema\Form;
@@ -57,13 +56,13 @@ use LaraZeus\Helen\Filament\Resources\LinksResource;
 use LaraZeus\Helen\HelenPlugin;
 use LaraZeus\Hera\Filament\Resources\SeoScanResource;
 use LaraZeus\Hera\HeraPlugin;
+use LaraZeus\Iris\IrisPlugin;
 use LaraZeus\Sky\SkyPlugin;
 use LaraZeus\SpatieTranslatable\SpatieTranslatablePlugin;
 use LaraZeus\Thunder\Extensions\Thunder;
 use LaraZeus\Thunder\Filament\Resources\OfficeResource;
 use LaraZeus\Thunder\Filament\Resources\TicketResource;
 use LaraZeus\Thunder\ThunderPlugin;
-use LaraZeus\UiTextManager\UiTextManagerPlugin;
 use LaraZeus\Wind\WindPlugin;
 use Saade\FilamentFullCalendar\FilamentFullCalendarPlugin;
 use Swis\Filament\Backgrounds\FilamentBackgroundsPlugin;
@@ -300,7 +299,7 @@ class AdminPanelProvider extends PanelProvider
     public function getPlugins(): array
     {
         return [
-            UiTextManagerPlugin::make()
+            IrisPlugin::make()
                 ->navigationGroupLabel('Interface texts'),
             AuthUIEnhancerPlugin::make()
                 ->showEmptyPanelOnMobile(false)

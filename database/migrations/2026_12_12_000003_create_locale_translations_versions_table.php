@@ -8,7 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        $table = (string) config('zeus-ui-text-manager.tables.locale_translations_versions', 'zeus_locale_translations_versions');
+        $table = (string) config('zeus-iris.tables.locale_translations_versions', 'zeus_locale_translations_versions');
 
         if (Schema::hasTable($table)) {
             return;
@@ -32,6 +32,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists((string) config('zeus-ui-text-manager.tables.locale_translations_versions', 'zeus_locale_translations_versions'));
+        Schema::dropIfExists((string) config('zeus-iris.tables.locale_translations_versions', 'zeus_locale_translations_versions'));
     }
 };

@@ -7,7 +7,7 @@ namespace App\Policies;
  * Anything that sends texts out, writes in bulk or destroys data is denied for everyone: AI
  * translation, import, synchronize, delete and version activation (and version delete).
  */
-class UiTextManagerDemoPolicy
+class IrisDemoPolicy
 {
     private const DENIED = ['translateWithAi', 'import', 'synchronize', 'delete', 'deleteAny', 'activate'];
 

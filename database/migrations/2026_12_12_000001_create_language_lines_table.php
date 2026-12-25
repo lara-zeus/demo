@@ -9,7 +9,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        $table = (string) config('zeus-ui-text-manager.tables.language_lines', 'language_lines');
+        $table = (string) config('zeus-iris.tables.language_lines', 'language_lines');
 
         if (! Schema::hasTable($table)) {
             Schema::create($table, function (Blueprint $table) {
@@ -57,7 +57,7 @@ return new class extends Migration
     public function down(): void
     {
         // The texts table is shared with the translation loader: it is never dropped here.
-        $table = (string) config('zeus-ui-text-manager.tables.language_lines', 'language_lines');
+        $table = (string) config('zeus-iris.tables.language_lines', 'language_lines');
 
         if (Schema::hasTable($table) && Schema::hasColumn($table, 'panel_owned_at')) {
             Schema::table($table, function (Blueprint $table) {
