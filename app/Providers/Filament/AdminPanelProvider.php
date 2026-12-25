@@ -8,7 +8,6 @@ use App\Filament\Pages\DashboardPage;
 use App\Filament\Pages\Tiles;
 use App\Filament\Resources\CarResource;
 use App\Filament\Resources\UserResource;
-use App\Filament\Widgets\Feedback;
 use App\Models\Post;
 use App\Zeus\CustomSchema\Field;
 use App\Zeus\CustomSchema\Form;
@@ -64,6 +63,7 @@ use LaraZeus\Thunder\Filament\Resources\OfficeResource;
 use LaraZeus\Thunder\Filament\Resources\TicketResource;
 use LaraZeus\Thunder\ThunderPlugin;
 use LaraZeus\Wind\WindPlugin;
+use LaraZeus\WindPro\WindProPlugin;
 use Saade\FilamentFullCalendar\FilamentFullCalendarPlugin;
 use Swis\Filament\Backgrounds\FilamentBackgroundsPlugin;
 
@@ -134,6 +134,10 @@ class AdminPanelProvider extends PanelProvider
 
                 NavigationGroup::make()->label('Wind')
                     ->icon('tabler-wind-electricity'),
+                NavigationGroup::make()->label('Wind Pro')
+                    ->icon('tabler-mail')
+                    ->extraTopbarAttributes(['class' => 'fi-sidebar-group-paid'])
+                    ->extraSidebarAttributes(['class' => 'fi-sidebar-group-paid']),
                 NavigationGroup::make()->label('Dynamic Dashboard')
                     ->icon('tabler-cloud-rain'),
                 /*NavigationGroup::make()->label('Rhea')
@@ -333,6 +337,8 @@ class AdminPanelProvider extends PanelProvider
             BoringAvatarPlugin::make()
                 ->url('https://site.test/avatars'),
             WindPlugin::make(),
+            WindProPlugin::make()
+                ->departmentResource(false),
             SkyPlugin::make()
                 ->models([
                     'Post' => Post::class,

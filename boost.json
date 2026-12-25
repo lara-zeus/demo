@@ -43,7 +43,8 @@
         "lara-zeus/tiles",
         "lara-zeus/torch-filament",
         "lara-zeus/wind",
-        "fruitcake/laravel-debugbar"
+        "fruitcake/laravel-debugbar",
+        "lara-zeus/wind-pro"
     ],
     "sail": false,
     "skills": [
@@ -87,6 +88,7 @@
         "zeus-tiles",
         "zeus-torch-filament",
         "zeus-wind",
+        "zeus-wind-pro",
         "filament-security-audit",
         "planning-filament",
         "reviewing-filament-plans",
