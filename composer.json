@@ -9,6 +9,7 @@
     "license": "MIT",
     "require": {
         "php": "^8.4",
+        "ext-gd": "*",
         "archilex/filament-filter-sets": "^5.3",
         "awcodes/filament-versions": "^4.0",
         "calebporzio/sushi": "^2.4",
@@ -37,6 +38,7 @@
         "lara-zeus/hera": "^3.0",
         "lara-zeus/inline-chart": "^3.0",
         "lara-zeus/installer": "^1.0",
+        "lara-zeus/iris": "^1.0",
         "lara-zeus/laravel-seo": "^2.0",
         "lara-zeus/list-group": "^3.0",
         "lara-zeus/mark": "^4.0",
@@ -146,6 +148,10 @@
         {
             "type": "github",
             "url": "git@github.com:lara-zeus/wind-pro.git"
+        },
+        {
+            "type": "github",
+            "url": "git@github.com:lara-zeus/iris.git"
         }
     ]
 }

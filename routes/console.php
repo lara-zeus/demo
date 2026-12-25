@@ -3,8 +3,8 @@
 use Illuminate\Support\Facades\Schedule;
 
 Schedule::command('zeus:reset')
-    ->daily()
-    ->at('4:00');
+    ->hourly()
+    ->withoutOverlapping();
 
 /*Schedule::command('php artisan seo:scan --quiet')
     ->weekly()

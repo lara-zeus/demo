@@ -40,10 +40,14 @@ class DatabaseSeeder extends Seeder
             BoltProSeeder::class,
             ThunderSeeder::class,
             RainSeeder::class,
-            // HermesSeeder::class,
+            HelenSeeder::class,
+            HeraSeeder::class,
+            DeliaSeeder::class,
+            CarSeeder::class,
             BoltSectionsSeeder::class,
             OperationsTableSeeder::class,
             AthenaSeeder::class,
+            IrisSeeder::class,
         ]);
 
         Artisan::call('bolt:activate-fields');

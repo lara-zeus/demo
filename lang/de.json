@@ -1,6 +1,4 @@
 {
-    "(and :count more error)": "(und :count weiterer Fehler)",
-    "(and :count more errors)": "(und :count weitere Fehler)",
     "All rights reserved.": "Alle Rechte vorbehalten.",
     "Forbidden": "Verboten",
     "Go to page :page": "Gehe zur Seite :page",
@@ -20,7 +18,6 @@
     "Regards": "Mit freundlichen Grüßen",
     "Register": "Registrieren",
     "Reset Password": "Passwort zurücksetzen",
-    "Reset Password Notification": "Benachrichtigung zum Zurücksetzen des Passworts",
     "results": "Ergebnisse",
     "Server Error": "Interner Fehler",
     "Service Unavailable": "Service nicht verfügbar",
@@ -52,5 +49,15 @@
     "Contact us": "Kontaktiere uns",
     "Blog": "Blog",
     "Site": "Site",
-    "Faq": "Faq"
+    "Faq": "Faq",
+    "Back To Site": "Zurück zur Seite",
+    "Bolt is a form builder for your users, with so many use cases": "Bolt ist ein Formular-Builder für Ihre Benutzer mit vielen Anwendungsfällen",
+    "Contact Form": "Kontaktformular",
+    "Hermes | restaurants and cafés menu managements": "Hermes | Menüverwaltung für Restaurants und Cafés",
+    "Our Menu": "Unsere Speisekarte",
+    "Sky is simple CMS for your website. It includes posts, pages, tags, and categories": "Sky ist ein einfaches CMS für Ihre Website. Es enthält Beiträge, Seiten, Tags und Kategorien",
+    "Thunder is a tickets system for laravel built as filament plugin": "Thunder ist ein Ticketsystem für Laravel, erstellt als Filament-Plugin",
+    "Wind, is a package provides a simple contact form manger, with the ability to store the messages in the database, and you can reply to them from the dashboard": "Wind ist ein Paket, das einen einfachen Kontaktformular-Manager bietet, mit der Möglichkeit, Nachrichten in der Datenbank zu speichern und über das Dashboard darauf zu antworten",
+    "and more are coming": "und mehr folgt in Kürze",
+    "home page": "Startseite"
 }

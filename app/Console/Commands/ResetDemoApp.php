@@ -47,6 +47,14 @@ class ResetDemoApp extends Command
         foreach ($storage->allDirectories() as $directory) {
             $storage->deleteDirectory($directory);
         }
+
+        $local = Storage::disk('local');
+
+        foreach (['livewire-tmp', 'filament_exports', 'filament-excel', 'tmp'] as $directory) {
+            if ($local->directoryExists($directory)) {
+                $local->deleteDirectory($directory);
+            }
+        }
     }
 
     public function resetDatabase(): void

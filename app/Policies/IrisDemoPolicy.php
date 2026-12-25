@@ -1,0 +1,38 @@
+<?php
+
+namespace App\Policies;
+
+/**
+ * Demo only: the app is public and reset every day, so viewing, editing and exporting are open.
+ * Anything that sends texts out, writes in bulk or destroys data is denied for everyone: AI
+ * translation, import, synchronize, delete and version activation (and version delete).
+ */
+class IrisDemoPolicy
+{
+    private const DENIED = ['translateWithAi', 'import', 'synchronize', 'delete', 'deleteAny', 'activate', 'generate'];
+
+    public function __call(string $name, array $arguments): bool
+    {
+        return ! in_array($name, self::DENIED, true);
+    }
+
+    public function viewAny(mixed $user = null, mixed $model = null): bool
+    {
+        return true;
+    }
+
+    public function view(mixed $user = null, mixed $model = null): bool
+    {
+        return true;
+    }
+
+    public function update(mixed $user = null, mixed $model = null): bool
+    {
+        return true;
+    }
+
+    public function export(mixed $user = null, mixed $model = null): bool
+    {
+        return false;
+    }
+}

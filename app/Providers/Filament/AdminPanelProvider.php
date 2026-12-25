@@ -6,6 +6,8 @@ use App\CuratedBySwis;
 use App\Filament\Pages\Auth\Login;
 use App\Filament\Pages\DashboardPage;
 use App\Filament\Pages\Tiles;
+use App\Filament\Pages\Widgets\GitDownChart;
+use App\Filament\Pages\Widgets\GitStarsChart;
 use App\Filament\Resources\CarResource;
 use App\Filament\Resources\UserResource;
 use App\Models\Post;
@@ -56,6 +58,11 @@ use LaraZeus\Helen\Filament\Resources\LinksResource;
 use LaraZeus\Helen\HelenPlugin;
 use LaraZeus\Hera\Filament\Resources\SeoScanResource;
 use LaraZeus\Hera\HeraPlugin;
+use LaraZeus\Iris\Filament\Pages\QuickTranslate;
+use LaraZeus\Iris\Filament\Resources\LanguageLines\LanguageLineResource;
+use LaraZeus\Iris\Filament\Resources\Languages\LanguageResource;
+use LaraZeus\Iris\Filament\Resources\TextVersions\TextVersionResource;
+use LaraZeus\Iris\IrisPlugin;
 use LaraZeus\Sky\SkyPlugin;
 use LaraZeus\SpatieTranslatable\SpatieTranslatablePlugin;
 use LaraZeus\Thunder\Extensions\Thunder;
@@ -63,6 +70,10 @@ use LaraZeus\Thunder\Filament\Resources\OfficeResource;
 use LaraZeus\Thunder\Filament\Resources\TicketResource;
 use LaraZeus\Thunder\ThunderPlugin;
 use LaraZeus\Wind\WindPlugin;
+use LaraZeus\WindPro\Filament\Pages\MailInboxPage;
+use LaraZeus\WindPro\Filament\Pages\MailSenderPage;
+use LaraZeus\WindPro\Filament\Resources\Departments\DepartmentResource as WindProDepartmentResource;
+use LaraZeus\WindPro\Filament\Resources\MailLogs\MailLogResource;
 use LaraZeus\WindPro\WindProPlugin;
 use Saade\FilamentFullCalendar\FilamentFullCalendarPlugin;
 use Swis\Filament\Backgrounds\FilamentBackgroundsPlugin;
@@ -101,17 +112,29 @@ class AdminPanelProvider extends PanelProvider
                     ->icon('tabler-brand-appgallery'),
                 NavigationGroup::make()
                     ->icon('tabler-bolt')
-                    ->label('Bolt'),
+                    ->label('Bolt & Bolt Pro')
+                    ->extraTopbarAttributes(['class' => 'fi-sidebar-group-paid'])
+                    ->extraSidebarAttributes(['class' => 'fi-sidebar-group-paid']),
                 NavigationGroup::make()
                     ->icon('tabler-bolt')
                     ->label('Thunder')
                     ->extraTopbarAttributes(['class' => 'fi-sidebar-group-paid'])
                     ->extraSidebarAttributes(['class' => 'fi-sidebar-group-paid']),
-                NavigationGroup::make()
+
+                NavigationGroup::make()->label('Wind Pro')
+                    ->icon('tabler-mail')
+                    ->extraTopbarAttributes(['class' => 'fi-sidebar-group-paid'])
+                    ->extraSidebarAttributes(['class' => 'fi-sidebar-group-paid']),
+                NavigationGroup::make()->label('Iris')
+                    ->icon('tabler-language')
+                    ->extraTopbarAttributes(['class' => 'fi-sidebar-group-paid'])
+                    ->extraSidebarAttributes(['class' => 'fi-sidebar-group-paid']),
+
+                /*NavigationGroup::make()
                     ->icon('tabler-feather')
                     ->label('Hermes')
                     ->extraTopbarAttributes(['class' => 'fi-sidebar-group-paid'])
-                    ->extraSidebarAttributes(['class' => 'fi-sidebar-group-paid']),
+                    ->extraSidebarAttributes(['class' => 'fi-sidebar-group-paid']),*/
                 NavigationGroup::make()
                     ->icon('tabler-crown')
                     ->label('Helen')
@@ -134,10 +157,6 @@ class AdminPanelProvider extends PanelProvider
 
                 NavigationGroup::make()->label('Wind')
                     ->icon('tabler-wind-electricity'),
-                NavigationGroup::make()->label('Wind Pro')
-                    ->icon('tabler-mail')
-                    ->extraTopbarAttributes(['class' => 'fi-sidebar-group-paid'])
-                    ->extraSidebarAttributes(['class' => 'fi-sidebar-group-paid']),
                 NavigationGroup::make()->label('Dynamic Dashboard')
                     ->icon('tabler-cloud-rain'),
                 /*NavigationGroup::make()->label('Rhea')
@@ -157,6 +176,8 @@ class AdminPanelProvider extends PanelProvider
                 AccountWidget::class,
                 FilamentInfoWidget::class,
                 VersionsWidget::class,
+                GitStarsChart::class,
+                GitDownChart::class,
             ])
             ->middleware([
                 EncryptCookies::class,
@@ -271,6 +292,28 @@ class AdminPanelProvider extends PanelProvider
                     SeoScanResource::class,
                 ],
             )
+            // iris
+            ->renderHook(
+                'panels::page.start',
+                fn (array $scopes): View => view('filament.hooks.iris', ['scopes' => $scopes]),
+                scopes: [
+                    LanguageLineResource::class,
+                    LanguageResource::class,
+                    TextVersionResource::class,
+                    QuickTranslate::class,
+                ],
+            )
+            // wind-pro
+            ->renderHook(
+                'panels::page.start',
+                fn (array $scopes): View => view('filament.hooks.wind-pro', ['scopes' => $scopes]),
+                scopes: [
+                    WindProDepartmentResource::class,
+                    MailLogResource::class,
+                    MailInboxPage::class,
+                    MailSenderPage::class,
+                ],
+            )
             // bolt
             ->renderHook(
                 'panels::page.start',
@@ -303,6 +346,8 @@ class AdminPanelProvider extends PanelProvider
     public function getPlugins(): array
     {
         return [
+            IrisPlugin::make()
+                ->navigationGroupLabel('Iris'),
             AuthUIEnhancerPlugin::make()
                 ->showEmptyPanelOnMobile(false)
                 ->formPanelPosition('left')
@@ -313,7 +358,7 @@ class AdminPanelProvider extends PanelProvider
                     CuratedBySwis::make()
                 ),
             AdvancedTablesPlugin::make()
-                ->resourceNavigationGroup('Bolt')
+                ->resourceNavigationGroup('Bolt & Bolt Pro')
                 ->resourceNavigationSort(99)
                 ->favoritesBarTheme(FavoritesBarTheme::Filament),
             /*CuratorPlugin::make()
@@ -352,6 +397,7 @@ class AdminPanelProvider extends PanelProvider
 
             BoltPlugin::make()
                 ->hideNavigationBadges()
+                ->navigationGroupLabel('Bolt & Bolt Pro')
                 ->customSchema([
                     'form' => Form::class,
                     'section' => Section::class,

@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Models\User;
+use App\Policies\IrisDemoPolicy;
 use Filament\Facades\Filament;
 use Filament\Support\Assets\Css;
 use Filament\Support\Colors\Color;
@@ -14,9 +15,13 @@ use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
+use LaraZeus\Iris\Models\Language;
+use LaraZeus\Iris\Models\LanguageLine;
+use LaraZeus\Iris\Models\TextVersion;
 use LaraZeus\Mark\Facades\Mark;
 
 class AppServiceProvider extends ServiceProvider
@@ -36,6 +41,12 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Mark::markerModel(User::class);
+
+        // the demo is public and resets daily: every panel user may use every iris ability
+        foreach ([LanguageLine::class, Language::class, TextVersion::class] as $model) {
+            Gate::policy($model, IrisDemoPolicy::class);
+        }
+
         Model::automaticallyEagerLoadRelationships();
 
         if ($this->app->environment('production')) {
