@@ -21,13 +21,14 @@ return new class extends Migration
                 default => $table->unsignedBigInteger('owner_id'),
             };
 
-            $table->nullableMorphs('related');
+            // Short index names: with a long table name, the default ones pass the MySQL limit of 64 characters.
+            $table->nullableMorphs('related', 'zeus_job_tasks_related_index');
             $table->string('panel_id')->nullable();
             $table->string('title');
             $table->string('job_class');
             $table->string('locale', 12)->nullable();
             $table->string('guard_key', 64)->nullable();
-            $table->string('open_key', 64)->nullable()->unique();
+            $table->string('open_key', 64)->nullable()->unique('zeus_job_tasks_open_key_unique');
             $table->string('status');
             $table->unsignedTinyInteger('progress')->nullable();
             $table->string('step')->nullable();
@@ -39,7 +40,7 @@ return new class extends Migration
             $table->string('result_path')->nullable();
             $table->string('result_name')->nullable();
             $table->text('result_url')->nullable();
-            $table->nullableMorphs('result_record');
+            $table->nullableMorphs('result_record', 'zeus_job_tasks_result_record_index');
             $table->text('result_message')->nullable();
             $table->string('failure_reason')->nullable();
             $table->text('failure_message')->nullable();
@@ -48,9 +49,9 @@ return new class extends Migration
             $table->timestamp('finished_at')->nullable();
             $table->timestamps();
 
-            $table->index(['owner_type', 'owner_id', 'id']);
-            $table->index(['status', 'updated_at']);
-            $table->index(['status', 'finished_at']);
+            $table->index(['owner_type', 'owner_id', 'id'], 'zeus_job_tasks_owner_index');
+            $table->index(['status', 'updated_at'], 'zeus_job_tasks_status_updated_index');
+            $table->index(['status', 'finished_at'], 'zeus_job_tasks_status_finished_index');
         });
     }
 
