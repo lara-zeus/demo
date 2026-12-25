@@ -9,7 +9,14 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create((string) config('zeus-job-progress.tables.tasks', 'zeus_job_tasks'), function (Blueprint $table) {
+        $name = (string) config('zeus-job-progress.tables.tasks', 'zeus_job_tasks');
+
+        // Short index names: with a long table name, the default ones pass the MySQL limit of 64
+        // characters. The hash keeps them unique in a PostgreSQL schema that two apps share.
+        $hash = substr(md5(Schema::getConnection()->getTablePrefix() . $name), 0, 8);
+        $index = fn (string $columns): string => "zeus_job_tasks_{$hash}_{$columns}";
+
+        Schema::create($name, function (Blueprint $table) use ($index) {
             $table->id();
 
             // The composite index below serves the owner morph, so `morphs()` is not used here.
@@ -21,14 +28,13 @@ return new class extends Migration
                 default => $table->unsignedBigInteger('owner_id'),
             };
 
-            // Short index names: with a long table name, the default ones pass the MySQL limit of 64 characters.
-            $table->nullableMorphs('related', 'zeus_job_tasks_related_index');
+            $table->nullableMorphs('related', $index('related'));
             $table->string('panel_id')->nullable();
             $table->string('title');
             $table->string('job_class');
             $table->string('locale', 12)->nullable();
             $table->string('guard_key', 64)->nullable();
-            $table->string('open_key', 64)->nullable()->unique('zeus_job_tasks_open_key_unique');
+            $table->string('open_key', 64)->nullable()->unique($index('open_key'));
             $table->string('status');
             $table->unsignedTinyInteger('progress')->nullable();
             $table->string('step')->nullable();
@@ -40,7 +46,7 @@ return new class extends Migration
             $table->string('result_path')->nullable();
             $table->string('result_name')->nullable();
             $table->text('result_url')->nullable();
-            $table->nullableMorphs('result_record', 'zeus_job_tasks_result_record_index');
+            $table->nullableMorphs('result_record', $index('result_record'));
             $table->text('result_message')->nullable();
             $table->string('failure_reason')->nullable();
             $table->text('failure_message')->nullable();
@@ -49,9 +55,9 @@ return new class extends Migration
             $table->timestamp('finished_at')->nullable();
             $table->timestamps();
 
-            $table->index(['owner_type', 'owner_id', 'id'], 'zeus_job_tasks_owner_index');
-            $table->index(['status', 'updated_at'], 'zeus_job_tasks_status_updated_index');
-            $table->index(['status', 'finished_at'], 'zeus_job_tasks_status_finished_index');
+            $table->index(['owner_type', 'owner_id', 'id'], $index('owner'));
+            $table->index(['status', 'updated_at'], $index('status_updated'));
+            $table->index(['status', 'finished_at'], $index('status_finished'));
         });
     }
 
