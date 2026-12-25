@@ -57,6 +57,7 @@ use LaraZeus\Helen\Filament\Resources\LinksResource;
 use LaraZeus\Helen\HelenPlugin;
 use LaraZeus\Hera\Filament\Resources\SeoScanResource;
 use LaraZeus\Hera\HeraPlugin;
+use LaraZeus\JobProgress\JobProgressPlugin;
 use LaraZeus\Sky\SkyPlugin;
 use LaraZeus\SpatieTranslatable\SpatieTranslatablePlugin;
 use LaraZeus\Thunder\Extensions\Thunder;
@@ -361,6 +362,8 @@ class AdminPanelProvider extends PanelProvider
             ThunderPlugin::make(),
             AthenaPlugin::make(),
             DynamicDashboardPlugin::make(),
+            JobProgressPlugin::make()
+                ->navigationGroupLabel('Job Progress'),
         ];
     }
 }

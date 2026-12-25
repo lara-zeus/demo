@@ -37,6 +37,7 @@
         "lara-zeus/hera": "^3.0",
         "lara-zeus/inline-chart": "^3.0",
         "lara-zeus/installer": "^1.0",
+        "lara-zeus/job-progress": "^1.0",
         "lara-zeus/laravel-seo": "^2.0",
         "lara-zeus/list-group": "^3.0",
         "lara-zeus/mark": "^4.0",
