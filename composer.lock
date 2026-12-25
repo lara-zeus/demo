@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "faa64c608b4c16985a14fa30cbda5909",
+    "content-hash": "175ea569507b4af4bf3d6a35d20f0269",
     "packages": [
         {
             "name": "anourvalar/eloquent-serialize",
@@ -5822,11 +5822,17 @@
         },
         {
             "name": "lara-zeus/iris",
-            "version": "1.x-dev",
+            "version": "1.0.2",
+            "source": {
+                "type": "git",
+                "url": "git@github.com:lara-zeus/iris.git",
+                "reference": "442a117ce0c4764f50f277a8bd237d87a9ed1d3e"
+            },
             "dist": {
-                "type": "path",
-                "url": "../p/iris",
-                "reference": "7956e55e0930a43456731c8defcea54d6b98fedc"
+                "type": "zip",
+                "url": "https://api.github.com/repos/lara-zeus/iris/zipball/442a117ce0c4764f50f277a8bd237d87a9ed1d3e",
+                "reference": "442a117ce0c4764f50f277a8bd237d87a9ed1d3e",
+                "shasum": ""
             },
             "require": {
                 "ext-json": "*",
@@ -5908,11 +5914,11 @@
                 "chat": "https://discord.com/channels/883083792112300104/1282739874264256562",
                 "contact": "https://larazeus.com/contact-us",
                 "docs": "https://larazeus.com/iris",
-                "email": "info@larazeus.com"
+                "email": "info@larazeus.com",
+                "source": "https://github.com/lara-zeus/iris/tree/1.0.2",
+                "issues": "https://github.com/lara-zeus/iris/issues"
             },
-            "transport-options": {
-                "relative": true
-            }
+            "time": "2026-12-25T14:41:55+00:00"
         },
         {
             "name": "lara-zeus/laravel-seo",
@@ -7994,16 +8000,16 @@
         },
         {
             "name": "league/commonmark",
-            "version": "2.11.4",
+            "version": "2.11.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thephpleague/commonmark.git",
-                "reference": "40183ae4b7f5c89f504adce530d2f3925faff961"
+                "reference": "e2a3df68b1ab87afda1929016432f63f9c429809"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/40183ae4b7f5c89f504adce530d2f3925faff961",
-                "reference": "40183ae4b7f5c89f504adce530d2f3925faff961",
+                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/e2a3df68b1ab87afda1929016432f63f9c429809",
+                "reference": "e2a3df68b1ab87afda1929016432f63f9c429809",
                 "shasum": ""
             },
             "require": {
@@ -8093,8 +8099,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-24T17:52:04+00:00",
-            "published-time": "2026-12-24T17:59:10+00:00"
+            "time": "2026-12-25T14:33:09+00:00",
+            "published-time": "2026-12-25T14:39:09+00:00"
         },
         {
             "name": "league/config",
@@ -20171,7 +20177,8 @@
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
-        "php": "^8.4"
+        "php": "^8.4",
+        "ext-gd": "*"
     },
     "platform-dev": {},
     "plugin-api-version": "2.11.0"

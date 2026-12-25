@@ -13,12 +13,12 @@
         </x-filament::dropdown.header>
 
         <x-filament::dropdown.list>
-            @foreach(config('app.locales') as $local => $localInfo)
+            @foreach(config('app.locales') as $localInfo)
                 <x-filament::dropdown.list.item
                     class="font-semibold"
-                        :color="(app()->getLocale() === $local) ? 'primary' : null"
+                        :color="(app()->getLocale() === $localInfo['code']) ? 'primary' : null"
                         :icon="'heroicon-m-chevron-right'"
-                        :href="url('lang/'.$local)"
+                        :href="url('lang/'.$localInfo['code'])"
                         tag="a"
                 >
                     <div class="flex gap-2">

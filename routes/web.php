@@ -31,7 +31,7 @@ Route::post('/forms', function () {
 Route::view('embed', 'embed');
 
 Route::get('lang/{lang}', function ($lang) {
-    if (array_key_exists($lang, config('app.locales'))) {
+    if (in_array($lang, array_column(config('app.locales', []), 'code'), true)) {
         session()->put('current_lang', $lang);
     } else {
         session()->put('current_lang', 'en');

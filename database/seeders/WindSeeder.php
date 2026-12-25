@@ -7,6 +7,7 @@ use Database\Seeders\Concerns\HasImage;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use LaraZeus\Wind\Models\Letter;
+use LaraZeus\WindPro\Models\MailLog;
 
 class WindSeeder extends Seeder
 {
@@ -54,5 +55,7 @@ class WindSeeder extends Seeder
                 ];
             })
             ->create();
+
+        MailLog::factory()->count(10)->create();
     }
 }

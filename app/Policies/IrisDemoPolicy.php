@@ -9,14 +9,14 @@ namespace App\Policies;
  */
 class IrisDemoPolicy
 {
-    private const DENIED = ['translateWithAi', 'import', 'synchronize', 'delete', 'deleteAny', 'activate'];
+    private const DENIED = ['translateWithAi', 'import', 'synchronize', 'delete', 'deleteAny', 'activate', 'generate'];
 
     public function __call(string $name, array $arguments): bool
     {
         return ! in_array($name, self::DENIED, true);
     }
 
-    public function viewAny(mixed $user = null): bool
+    public function viewAny(mixed $user = null, mixed $model = null): bool
     {
         return true;
     }
@@ -26,22 +26,12 @@ class IrisDemoPolicy
         return true;
     }
 
-    public function create(mixed $user = null): bool
-    {
-        return true;
-    }
-
     public function update(mixed $user = null, mixed $model = null): bool
     {
         return true;
     }
 
-    public function delete(mixed $user = null, mixed $model = null): bool
-    {
-        return false;
-    }
-
-    public function deleteAny(mixed $user = null): bool
+    public function export(mixed $user = null, mixed $model = null): bool
     {
         return false;
     }

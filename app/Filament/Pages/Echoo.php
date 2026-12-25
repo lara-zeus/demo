@@ -5,8 +5,8 @@ namespace App\Filament\Pages;
 use App\Filament\Clusters\ComponentsDemo;
 use App\Filament\Pages\Actions\DemoHeaderAction;
 use App\Models\User;
-use Filament\Pages\Page;
 use BackedEnum;
+use Filament\Pages\Page;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Concerns\InteractsWithTable;
@@ -36,7 +36,7 @@ class Echoo extends Page implements HasTable
     public function mount(): void
     {
         $this->form->fill([
-            'voice_note' => 'voice/6_Channel_ID.wav'
+            'voice_note' => 'voice/6_Channel_ID.wav',
         ]);
     }
 
