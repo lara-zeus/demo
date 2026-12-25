@@ -139,6 +139,10 @@ class AdminPanelProvider extends PanelProvider
                     ->icon('tabler-mail')
                     ->extraTopbarAttributes(['class' => 'fi-sidebar-group-paid'])
                     ->extraSidebarAttributes(['class' => 'fi-sidebar-group-paid']),
+                NavigationGroup::make()->label('Iris')
+                    ->icon('tabler-language')
+                    ->extraTopbarAttributes(['class' => 'fi-sidebar-group-paid'])
+                    ->extraSidebarAttributes(['class' => 'fi-sidebar-group-paid']),
                 NavigationGroup::make()->label('Dynamic Dashboard')
                     ->icon('tabler-cloud-rain'),
                 /*NavigationGroup::make()->label('Rhea')
@@ -305,7 +309,7 @@ class AdminPanelProvider extends PanelProvider
     {
         return [
             IrisPlugin::make()
-                ->navigationGroupLabel('Interface texts'),
+                ->navigationGroupLabel('Iris'),
             AuthUIEnhancerPlugin::make()
                 ->showEmptyPanelOnMobile(false)
                 ->formPanelPosition('left')

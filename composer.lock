@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a00eb0cec0e3518f8490d635e97754fe",
+    "content-hash": "faa64c608b4c16985a14fa30cbda5909",
     "packages": [
         {
             "name": "anourvalar/eloquent-serialize",
@@ -5822,17 +5822,11 @@
         },
         {
             "name": "lara-zeus/iris",
-            "version": "1.0.1",
-            "source": {
-                "type": "git",
-                "url": "git@github.com:lara-zeus/iris.git",
-                "reference": "5700b9f80ac66f6769cb33e704debcc4e45b74f4"
-            },
+            "version": "1.x-dev",
             "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/lara-zeus/iris/zipball/5700b9f80ac66f6769cb33e704debcc4e45b74f4",
-                "reference": "5700b9f80ac66f6769cb33e704debcc4e45b74f4",
-                "shasum": ""
+                "type": "path",
+                "url": "../p/iris",
+                "reference": "7956e55e0930a43456731c8defcea54d6b98fedc"
             },
             "require": {
                 "ext-json": "*",
@@ -5914,11 +5908,11 @@
                 "chat": "https://discord.com/channels/883083792112300104/1282739874264256562",
                 "contact": "https://larazeus.com/contact-us",
                 "docs": "https://larazeus.com/iris",
-                "email": "info@larazeus.com",
-                "source": "https://github.com/lara-zeus/iris/tree/1.0.1",
-                "issues": "https://github.com/lara-zeus/iris/issues"
+                "email": "info@larazeus.com"
             },
-            "time": "2026-12-25T13:34:12+00:00"
+            "transport-options": {
+                "relative": true
+            }
         },
         {
             "name": "lara-zeus/laravel-seo",

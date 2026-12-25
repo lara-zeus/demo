@@ -149,8 +149,8 @@
             "url": "git@github.com:lara-zeus/wind-pro.git"
         },
         {
-            "type": "github",
-            "url": "git@github.com:lara-zeus/iris.git"
+            "type": "path",
+            "url": "../p/iris"
         }
     ]
 }
