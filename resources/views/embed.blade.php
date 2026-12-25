@@ -16,7 +16,9 @@
             </div>
             <div class="w-1/2 mx-auto">
                 <h3>Embed with iframe</h3>
-                <iframe height="500" src="{{ url('bolt/embed/'.$form->slug) }}"></iframe>
+                @if($form !== null)
+                    <iframe height="500" src="{{ url('bolt/embed/'.$form->slug) }}"></iframe>
+                @endif
             </div>
         </div>
         <div>

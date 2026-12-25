@@ -464,7 +464,7 @@ Allows users to save and restore Filament form progress as browser `localStorage
 
 ## Lara Zeus Helen (`lara-zeus/helen`)
 
-Lara Zeus Helen is a Filament short URL management, visit analytics, and QR code generator plugin powered by `lara-zeus/qr` and `jenssegers/agent`.
+Lara Zeus Helen is a Filament short URL management, visit analytics, and QR code generator plugin powered by `lara-zeus/qr` and `hisorange/browser-detect`.
 
 ### Key Classes & Components
 
@@ -894,5 +894,28 @@ Lara Zeus Wind is a Filament v5 plugin and Livewire contact form package with op
 - Register `WindPlugin::make()` on your Filament panel; `routes/web.php` only registers the `contact` route when `app('filament')->hasPlugin('zeus-wind')` is true.
 - Configure Wind via fluent methods on `WindPlugin::make()` (`->windPrefix()`, `->windModels()`, `->departmentResource()`, etc.) — there is no `config/zeus-wind.php` file.
 - Use `WindPlugin::get()->getModel('Department')` / `WindPlugin::get()->getModel('Letter')` instead of hardcoding model classes when overriding models via `->windModels([...])`.
+
+=== lara-zeus/wind-pro/core rules ===
+
+## Lara Zeus Wind Pro (`lara-zeus/wind-pro`)
+
+Lara Zeus Wind Pro is a Filament v5 plugin providing a Mail Inbox page, a direct & audience Mail Sender page, an Outgoing Mail Log with secret redaction and resending, and the Zeus Wind frontend contact form.
+
+### Key Classes & Components
+
+- Plugin: `LaraZeus\WindPro\WindProPlugin` (ID: `zeus-wind-pro`)
+- Service provider: `LaraZeus\WindPro\WindProServiceProvider` (`$name = 'zeus-wind-pro'`)
+- Livewire component: `LaraZeus\WindPro\Livewire\ContactsForm` (registered as `wind-pro-contact-form`, and `contact-form` when `lara-zeus/wind` is not installed)
+- Filament pages: `LaraZeus\WindPro\Filament\Pages\MailInboxPage`, `LaraZeus\WindPro\Filament\Pages\MailSenderPage`
+- Filament resources: `LaraZeus\WindPro\Filament\Resources\Departments\DepartmentResource`, `LaraZeus\WindPro\Filament\Resources\MailLogs\MailLogResource`
+- Models: `LaraZeus\WindPro\Models\Department`, `LaraZeus\WindPro\Models\Letter`, `LaraZeus\WindPro\Models\MailLog`
+- Support & DTOs: `LaraZeus\WindPro\Support\Audience`, `LaraZeus\WindPro\Support\MergeTagParser`, `LaraZeus\WindPro\Support\Redactor`, `LaraZeus\WindPro\Data\RecipientDTO`
+- Events (`LaraZeus\WindPro\Events\*`): `LetterSent`, `NewLetterSent`, `ReplySent`
+
+### Rules & Anti-Patterns
+
+- **Config Split**: Frontend routes (`domain`, `headless`, `prefix`, `middleware`), `models`, queue/chunk/rate-limit, `from`, redaction rules, and `retention_days` live in `config/zeus-wind-pro.php`. Filament panel options (`->audiences()`, `->mailTypes()`, `->allowManualRecipients()`, `->defaultMailable()`, `->canAccess()`, navigation, badges) live on `WindProPlugin::make()`.
+- **Upgrading from `lara-zeus/wind`**: Comment out or remove `WindPlugin::make()` in your `PanelProvider`, remove `config/zeus-wind.php` if uninstalling `lara-zeus/wind`, and replace `LaraZeus\Wind\*` imports with `LaraZeus\WindPro\*`.
+- Use `WindProPlugin::getModel('Department' | 'Letter' | 'MailLog')` instead of hardcoding model classes.
 
 </laravel-boost-guidelines>

@@ -54,6 +54,7 @@
         "lara-zeus/tiles": "^3.0",
         "lara-zeus/torch-filament": "^3.0",
         "lara-zeus/wind": "^5.0",
+        "lara-zeus/wind-pro": "^1.0",
         "laravel/framework": "^13.0",
         "laravel/prompts": "^0.3",
         "laravel/sanctum": "^4.0",
@@ -142,6 +143,10 @@
         {
             "type": "github",
             "url": "git@github.com:lara-zeus/bolt-pro.git"
+        },
+        {
+            "type": "github",
+            "url": "git@github.com:lara-zeus/wind-pro.git"
         },
         {
             "type": "github",
