@@ -8,25 +8,25 @@ return new class extends Migration
 {
     /**
      * Run the migrations.
-     *
-     * @return void
      */
-    public function up()
+    public function up(): void
     {
-        Schema::table('comments', function (Blueprint $table) {
-            $table->dateTime('read_at')->nullable();
-        });
+        if (! Schema::hasColumn('comments', 'read_at')) {
+            Schema::table('comments', function (Blueprint $table) {
+                $table->dateTime('read_at')->nullable();
+            });
+        }
     }
 
     /**
      * Reverse the migrations.
-     *
-     * @return void
      */
-    public function down()
+    public function down(): void
     {
-        Schema::table('comments', function (Blueprint $table) {
-            $table->dropColumn('read_at');
-        });
+        if (Schema::hasColumn('comments', 'read_at')) {
+            Schema::table('comments', function (Blueprint $table) {
+                $table->dropColumn('read_at');
+            });
+        }
     }
 };

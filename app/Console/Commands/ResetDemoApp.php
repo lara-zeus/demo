@@ -26,12 +26,14 @@ class ResetDemoApp extends Command
      */
     public function handle(): void
     {
-        // $this->call('down');
+        $this->call('down');
 
-        $this->resetStorage();
-        $this->resetDatabase();
-
-        // $this->call('up');
+        try {
+            $this->resetStorage();
+            $this->resetDatabase();
+        } finally {
+            $this->call('up');
+        }
     }
 
     public function resetStorage(): void
